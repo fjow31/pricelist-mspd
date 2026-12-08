@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noir & Crimson Visuals | Pricelist Fotografi & Videografi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Inter (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        charcoal: '#121212',
+                        cardbg: '#161414',
+                        maroon: {
+                            DEFAULT: '#6B0F1A',
+                            light: '#8B1523',
+                            dark: '#4A0810',
+                            crimson: '#800020'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            muted: '#B5942E',
+                            light: '#F3E5AB'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    animation: {
+                        'shimmer': 'shimmer 3s infinite linear',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Minimalist Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4A0810;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #800020;
+        }
+
+        /* Subtle Reveal Animation on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Shimmer Button Effect */
+        .btn-shimmer {
+            background: linear-gradient(
+                110deg,
+                #6B0F1A 0%,
+                #800020 40%,
+                #9E192B 50%,
+                #800020 60%,
+                #6B0F1A 100%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 3.5s infinite linear;
+        }
+
+        /* Card Hover Glow & Lift */
+        .package-card {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .package-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 15px 35px -10px rgba(107, 15, 26, 0.35);
+        }
+
+        /* Smooth Accordion */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-out;
+        }
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-inner {
+            overflow: hidden;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-200 font-sans antialiased selection:bg-maroon selection:text-white overflow-x-hidden">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-maroon to-maroon-dark border border-gold/40 flex items-center justify-center shadow-lg group-hover:border-gold transition-colors">
+                        <i data-lucide="aperture" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-white block leading-none">NOIR & CRIMSON</span>
+                        <span class="text-[10px] tracking-[0.25em] text-gold uppercase block mt-1">Visual Storytelling</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                    <a href="#pricelist" class="hover:text-gold transition-colors">Pricelist</a>
+                    <a href="#calculator" class="hover:text-gold transition-colors">Kalkulator Paket</a>
+                    <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
+                    <a href="#contact" class="hover:text-gold transition-colors">Kontak</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openBookingModal('Konsultasi Jadwal & Paket')" class="btn-shimmer text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full border border-gold/30 hover:border-gold transition-all shadow-lg shadow-maroon/30 flex items-center space-x-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4 text-gold"></i>
+                        <span>Cek Jadwal</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Ambient Background Glows -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-maroon/30 rounded-full blur-[130px] pointer-events-none animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-maroon-crimson/20 rounded-full blur-[130px] pointer-events-none"></div>
+        
+        <!-- Subtle Overlay Texture -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#0A0A0A_85%)] z-10 pointer-events-none"></div>
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" 
+             onerror="this.src='https://placehold.co/1920x1080/121212/6B0F1A?text=Noir+%26+Crimson+Visuals'"
+             alt="Luxury Wedding Photography" 
+             class="absolute inset-0 w-full h-full object-cover opacity-20 scale-105">
+
+        <!-- Hero Content -->
+        <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal active">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-charcoal/90 border border-maroon/60 mb-6">
+                <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                <span class="text-xs tracking-[0.2em] uppercase text-gold-light font-medium">Official Pricelist 2026</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold text-white leading-tight mb-6">
+                Abadikan Setiap Detik <br>
+                <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-maroon-light">Dalam Bingkai Sinematik</span>
+            </h1>
+
+            <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Layanan fotografi dan videografi profesional dengan sentuhan editorial elegan. Temukan paket yang dirancang khusus untuk merayakan kisah berharga Anda.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pricelist" class="w-full sm:w-auto btn-shimmer text-white font-medium px-8 py-4 rounded-full border border-gold/40 hover:border-gold transition-all shadow-xl shadow-maroon/40 flex items-center justify-center space-x-2">
+                    <span>Lihat Daftar Paket</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 text-gold"></i>
+                </a>
+                <a href="#calculator" class="w-full sm:w-auto bg-charcoal/90 hover:bg-maroon/20 text-gray-200 font-medium px-8 py-4 rounded-full border border-white/15 hover:border-maroon-light transition-all flex items-center justify-center space-x-2">
+                    <i data-lucide="calculator" class="w-4 h-4 text-gold"></i>
+                    <span>Simulasi Biaya Custom</span>
+                </a>
+            </div>
+
+            <!-- Trust Metrics -->
+            <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-16 pt-8 border-t border-white/10">
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold font-semibold">350+</p>
+                    <p class="text-xs text-gray-400 mt-1">Momen Terabadikan</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold font-semibold">4K</p>
+                    <p class="text-xs text-gray-400 mt-1">Cinema Quality</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold font-semibold">7 Hari</p>
+                    <p class="text-xs text-gray-400 mt-1">Teaser & Preview</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRICELIST SECTION ==================== -->
+    <section id="pricelist" class="py-24 bg-charcoal relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-xs tracking-[0.25em] uppercase text-gold font-medium">Investasi Kenangan</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-white font-semibold mt-2 mb-4">Katalog Paket Layanan</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Pilih kategori acara Anda untuk melihat rincian fasilitas, durasi liputan, dan output eksklusif yang akan Anda dapatkan.</p>
+            </div>
+
+            <!-- Interactive Category Tabs -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-14 reveal" id="category-filters">
+                <button data-category="wedding" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-maroon text-white border border-gold/50 shadow-lg shadow-maroon/30">
+                    Wedding Day
+                </button>
+                <button data-category="prewedding" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-obsidian text-gray-400 border border-white/10 hover:border-maroon hover:text-white">
+                    Pre-Wedding
+                </button>
+                <button data-category="engagement" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-obsidian text-gray-400 border border-white/10 hover:border-maroon hover:text-white">
+                    Engagement / Lamaran
+                </button>
+                <button data-category="corporate" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-obsidian text-gray-400 border border-white/10 hover:border-maroon hover:text-white">
+                    Event & Corporate
+                </button>
+                <button data-category="addons" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all bg-obsidian text-gray-400 border border-white/10 hover:border-maroon hover:text-white">
+                    Add-Ons & Extra
+                </button>
+            </div>
+
+            <!-- Cards Container -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Packages will be dynamically rendered via JavaScript for smooth filtering -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE ESTIMATION CALCULATOR ==================== -->
+    <section id="calculator" class="py-24 bg-obsidian relative border-t border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs tracking-[0.25em] uppercase text-gold font-medium">Custom Estimator</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-white font-semibold mt-2 mb-3">Simulasi Estimasi Paket</h2>
+                <p class="text-gray-400 text-sm">Sesuaikan paket utama dengan kebutuhan tambahan (Add-ons) untuk mengetahui estimasi total investasi Anda secara instan.</p>
+            </div>
+
+            <div class="bg-cardbg border border-maroon/40 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left: Selection Form -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">1. Pilih Paket Utama</label>
+                            <select id="calc-base-package" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3.5 text-sm text-white outline-none transition-colors">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-3 font-medium">2. Tambahan Layanan (Add-Ons)</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="calc-addons-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gold mb-2 font-medium">3. Tanggal Acara (Opsional)</label>
+                            <input type="date" id="calc-event-date" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-3 text-sm text-gray-300 outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Right: Summary & Direct WhatsApp Action -->
+                    <div class="lg:col-span-5 bg-obsidian border border-white/10 rounded-2xl p-6 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                                <span class="text-sm font-medium text-gray-300">Ringkasan Pilihan</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-maroon/40 text-gold border border-maroon">Estimasi</span>
+                            </div>
+
+                            <div id="calc-summary-items" class="space-y-2.5 text-sm text-gray-400 mb-6 min-h-[110px]">
+                                <!-- Dynamic summary -->
+                            </div>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-5">
+                            <div class="flex justify-between items-baseline mb-1">
+                                <span class="text-xs text-gray-400 uppercase tracking-wider">Total Estimasi</span>
+                                <span id="calc-total-price" class="font-serif text-3xl font-semibold text-gold">Rp 0</span>
+                            </div>
+                            <p class="text-[11px] text-gray-500 mb-5">*Harga belum termasuk biaya akomodasi di luar area kota utama.</p>
+
+                            <button onclick="sendCustomEstimateToWA()" class="w-full btn-shimmer text-white font-medium py-3.5 px-5 rounded-xl border border-gold/40 hover:border-gold transition-all flex items-center justify-center space-x-2 shadow-lg">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-gold"></i>
+                                <span>Kirim Estimasi ke WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ SECTION ==================== -->
+    <section id="faq" class="py-24 bg-charcoal border-t border-white/5">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-12">
+                <span class="text-xs tracking-[0.25em] uppercase text-gold font-medium">Informasi Penting</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-white font-semibold mt-2">Pertanyaan Umum (FAQ)</h2>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-obsidian border border-white/10 rounded-2xl overflow-hidden transition-colors hover:border-maroon/60">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4">
+                        <span class="font-medium text-white text-sm sm:text-base">Bagaimana sistem booking dan pembayaran Down Payment (DP)?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gold transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner px-6 pb-5 text-sm text-gray-400 leading-relaxed">
+                            Untuk mengunci tanggal acara Anda (Lock Date), diperlukan pembayaran Down Payment (DP) sebesar <strong class="text-gray-200">30% dari total paket</strong>. Pelunasan sisa pembayaran dilakukan maksimal H-3 sebelum hari pelaksanaan acara.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-obsidian border border-white/10 rounded-2xl overflow-hidden transition-colors hover:border-maroon/60">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4">
+                        <span class="font-medium text-white text-sm sm:text-base">Berapa lama proses editing foto dan video hingga selesai?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gold transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner px-6 pb-5 text-sm text-gray-400 leading-relaxed">
+                            Anda akan menerima <strong class="text-gray-200">30–50 foto teaser dalam 3–7 hari kerja</strong> setelah acara untuk kebutuhan media sosial. Seluruh file foto yang telah di-edit dan video highlight sinematik akan diserahkan dalam waktu 14 hingga 30 hari kerja melalui Cloud Gallery eksklusif dan Flashdisk.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-obsidian border border-white/10 rounded-2xl overflow-hidden transition-colors hover:border-maroon/60">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4">
+                        <span class="font-medium text-white text-sm sm:text-base">Apakah klien mendapatkan seluruh file mentah (RAW / All Files)?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gold transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner px-6 pb-5 text-sm text-gray-400 leading-relaxed">
+                            Ya, seluruh file foto hasil liputan (JPEG High-Resolution yang telah melalui proses seleksi dan basic color correction) akan diberikan semuanya kepada klien tanpa batasan kuota. Untuk file mentah video/RAW dapat diminta dengan penyediaan hardisk eksternal dari klien.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-obsidian border border-white/10 rounded-2xl overflow-hidden transition-colors hover:border-maroon/60">
+                    <button class="faq-trigger w-full px-6 py-5 text-left flex justify-between items-center gap-4">
+                        <span class="font-medium text-white text-sm sm:text-base">Apakah melayani liputan di luar kota atau luar pulau?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-gold transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner px-6 pb-5 text-sm text-gray-400 leading-relaxed">
+                            Tentu saja. Tim kami siap melayani liputan di seluruh Indonesia maupun luar negeri. Biaya transportasi dan akomodasi tim akan disesuaikan secara transparan berdasarkan lokasi acara Anda.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contact" class="bg-obsidian border-t border-maroon/40 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-9 h-9 rounded-full bg-maroon flex items-center justify-center border border-gold/40">
+                            <i data-lucide="aperture" class="w-4 h-4 text-gold"></i>
+                        </div>
+                        <span class="font-serif text-xl font-semibold tracking-wider text-white">NOIR & CRIMSON</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed max-w-sm">
+                        Studio fotografi dan sinematografi berbasis estetika modern, mengutamakan emosi autentik dan komposisi visual yang abadi.
+                    </p>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-4">Kontak & Studio</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start space-x-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-maroon-light shrink-0 mt-1"></i>
+                            <span>Jl. Senopati Raya No. 42, Kebayoran Baru, Jakarta Selatan</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-maroon-light shrink-0"></i>
+                            <span>+62 812-3456-7890 (Admin Booking)</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-maroon-light shrink-0"></i>
+                            <span>hello@noircrimson.id</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-4">Ikuti Portofolio Kami</h4>
+                    <p class="text-sm text-gray-400 mb-4">Lihat karya terbaru dan behind-the-scenes liputan kami setiap minggunya.</p>
+                    <div class="flex space-x-3">
+                        <a href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 hover:border-gold hover:bg-maroon/30 flex items-center justify-center text-gray-300 hover:text-gold transition-all" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 hover:border-gold hover:bg-maroon/30 flex items-center justify-center text-gray-300 hover:text-gold transition-all" aria-label="YouTube">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="openBookingModal('Konsultasi Umum')" class="px-4 h-10 rounded-full bg-maroon/40 border border-maroon hover:border-gold text-xs font-medium text-white flex items-center space-x-2 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-gold"></i>
+                            <span>Chat WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 Noir & Crimson Visuals. All rights reserved.</p>
+                <p>Crafted with Passion for Timeless Memories.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <button onclick="openBookingModal('Tanya Ketersediaan Tanggal')" aria-label="Hubungi WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full btn-shimmer border border-gold/50 shadow-2xl shadow-maroon/60 flex items-center justify-center text-white hover:scale-105 transition-transform">
+        <i data-lucide="message-circle" class="w-6 h-6 text-gold"></i>
+    </button>
+
+    <!-- ==================== BOOKING MODAL (NO ALERT USED) ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-cardbg border border-maroon/60 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative transform transition-all">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white p-1">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center space-x-2 text-gold text-xs uppercase tracking-widest mb-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Reservasi Cepat</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-2">Booking via WhatsApp</h3>
+            <p class="text-xs text-gray-400 mb-6">Lengkapi data singkat di bawah ini, pesan Anda akan otomatis terformat ke WhatsApp admin kami.</p>
+
+            <form id="booking-form" onsubmit="submitWhatsAppBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1.5">Paket Dipilih</label>
+                    <input type="text" id="modal-package-name" readonly class="w-full bg-obsidian/80 border border-maroon/50 rounded-xl px-4 py-2.5 text-sm text-gold font-medium outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1.5">Nama Lengkap Anda *</label>
+                    <input type="text" id="modal-client-name" required placeholder="Contoh: Raka & Nadya" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1.5">Tanggal Acara *</label>
+                        <input type="date" id="modal-event-date" required class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3 py-2.5 text-sm text-gray-300 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1.5">Kota / Venue</label>
+                        <input type="text" id="modal-location" placeholder="Contoh: Jakarta" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full btn-shimmer text-white font-medium py-3.5 rounded-xl border border-gold/40 hover:border-gold transition-all mt-2 flex items-center justify-center space-x-2 shadow-lg">
+                    <span>Lanjutkan ke WhatsApp</span>
+                    <i data-lucide="external-link" class="w-4 h-4 text-gold"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Nomor WhatsApp Vendor (Ganti dengan nomor asli format 628xxx)
+        const VENDOR_WHATSAPP = "6281234567890";
+
+        // Data Pricelist Lengkap
+        const packagesData = [
+            // WEDDING PACKAGES
+            {
+                id: "wed-intimate",
+                category: "wedding",
+                name: "Intimate Crimson",
+                subtitle: "Ideal untuk Akad Nikah & Intimate Reception",
+                price: 6500000,
+                priceFormatted: "Rp 6.500.000",
+                duration: "6 Jam Liputan",
+                popular: false,
+                features: [
+                    "1 Senior Photographer + 1 Videographer",
+                    "100+ Edited High-Res Photos",
+                    "All Original Files via Google Drive",
+                    "1 Video Highlight Cinematic (3–4 Menit)",
+                    "1 Video Teaser Vertical (Reels/TikTok)",
+                    "Exclusive Wooden Flashdisk Box"
+                ]
+            },
+            {
+                id: "wed-royal",
+                category: "wedding",
+                name: "Royal Noir Signature",
+                subtitle: "Paket Terfavorit untuk Full Day Wedding",
+                price: 11500000,
+                priceFormatted: "Rp 11.500.000",
+                duration: "Full Day (Max 10 Jam)",
+                popular: true,
+                features: [
+                    "2 Photographers + 2 Cinema Videographers",
+                    "Free Drone Aerial Documentation",
+                    "250+ Edited High-Res Photos + All Files",
+                    "1 Full Documentary Video + 1 Cinematic Highlight",
+                    "1 Exclusive Magazine Album (20x30cm, 20 Pages)",
+                    "Same Day Edit (SDE) Teaser untuk Resepsi"
+                ]
+            },
+            {
+                id: "wed-imperial",
+                category: "wedding",
+                name: "Imperial Grandeur",
+                subtitle: "Liputan Eksklusif Skala Besar & Multi-Sesi",
+                price: 18000000,
+                priceFormatted: "Rp 18.000.000",
+                duration: "Full Day (Unlimited Hours)",
+                popular: false,
+                features: [
+                    "3 Photographers + 3 Cinema Videographers",
+                    "Drone Pilot + Gimbal Stabilizer Setup",
+                    "400+ Edited Photos + All RAW & JPEG Files",
+                    "2 Exclusive Leather Albums + 2 Cetak Kanvas 50x70cm",
+                    "Same Day Edit (SDE) Video diputar di Venue",
+                    "Free Sesi Pre-Wedding Casual (4 Jam)"
+                ]
+            },
+
+            // PRE-WEDDING PACKAGES
+            {
+                id: "pre-studio",
+                category: "prewedding",
+                name: "Minimalist Studio",
+                subtitle: "Sesi Konsep Editorial Indoor yang Intim",
+                price: 2800000,
+                priceFormatted: "Rp 2.800.000",
+                duration: "3 Jam Sesi",
+                popular: false,
+                features: [
+                    "1 Photographer + Lighting Assistant",
+                    "2 Konsep Kostum / Tema",
+                    "35 Edited High-Res Photos",
+                    "All Original Files via Cloud Gallery",
+                    "2 Cetak Foto + Frame Minimalis (40x60cm)",
+                    "*Belum termasuk sewa studio berbayar"
+                ]
+            },
+            {
+                id: "pre-outdoor",
+                category: "prewedding",
+                name: "Cinematic Outdoor",
+                subtitle: "Eksplorasi Alam atau Cityscape dengan Video",
+                price: 4500000,
+                priceFormatted: "Rp 4.500.000",
+                duration: "6 Jam Sesi (2 Lokasi)",
+                popular: true,
+                features: [
+                    "1 Senior Photographer + 1 Videographer",
+                    "Hingga 3 Konsep Kostum",
+                    "60 Edited High-Res Photos + All Files",
+                    "1 Pre-Wedding Teaser Video (1–2 Menit)",
+                    "Free Drone Aerial Shot",
+                    "2 Cetak Kanvas Premium (50x75cm)"
+                ]
+            },
+            {
+                id: "pre-destination",
+                category: "prewedding",
+                name: "Luxe Destination",
+                subtitle: "Sesi Seharian Penuh dengan Konsep Sinematik",
+                price: 7500000,
+                priceFormatted: "Rp 7.500.000",
+                duration: "Full Day (10 Jam)",
+                popular: false,
+                features: [
+                    "2 Photographers + 1 Cinema Videographer",
+                    "Unlimited Konsep & Lokasi dalam 1 Kota",
+                    "100 Edited High-Res Photos + All Files",
+                    "1 Pre-Wedding Cinematic Film (3–5 Menit)",
+                    "1 Photobook Eksklusif 20 Halaman",
+                    "Drone Documentation Included"
+                ]
+            },
+
+            // ENGAGEMENT / LAMARAN
+            {
+                id: "eng-silver",
+                category: "engagement",
+                name: "Sweet Engagement",
+                subtitle: "Dokumentasi Foto Intim Acara Lamaran / Sangjit",
+                price: 2500000,
+                priceFormatted: "Rp 2.500.000",
+                duration: "4 Jam Liputan",
+                popular: false,
+                features: [
+                    "1 Senior Photographer",
+                    "80+ Edited High-Res Photos",
+                    "All Original Files via Google Drive",
+                    "Teaser 15 Foto dikirim H+1 Acara",
+                    "1 Magnetic Photo Box + 40 Cetak 4R"
+                ]
+            },
+            {
+                id: "eng-gold",
+                category: "engagement",
+                name: "Crimson Engagement",
+                subtitle: "Paket Lengkap Foto & Video Sinematik Lamaran",
+                price: 4200000,
+                priceFormatted: "Rp 4.200.000",
+                duration: "5 Jam Liputan",
+                popular: true,
+                features: [
+                    "1 Senior Photographer + 1 Videographer",
+                    "120+ Edited High-Res Photos + All Files",
+                    "1 Video Highlight Cinematic (3 Menit)",
+                    "1 Video Vertical Reels (1 Menit)",
+                    "1 Exclusive Magazine Album (20x25cm)"
+                ]
+            },
+
+            // CORPORATE & EVENT
+            {
+                id: "corp-half",
+                category: "corporate",
+                name: "Corporate Half-Day",
+                subtitle: "Seminar, Gala Dinner, Launching, & Gathering",
+                price: 3500000,
+                priceFormatted: "Rp 3.500.000",
+                duration: "4 Jam Liputan",
+                popular: false,
+                features: [
+                    "1 Event Photographer + 1 Videographer",
+                    "100+ Edited Event Photos (Fast Turnaround)",
+                    "1 Aftermovie Highlight (2–3 Menit)",
+                    "All Files via Cloud Link dalam 3 Hari Kerja",
+                    "Invoice Resmi Perusahaan Tersedia"
+                ]
+            },
+            {
+                id: "corp-full",
+                category: "corporate",
+                name: "Corporate Full Production",
+                subtitle: "Konferensi Besar, Konser, atau Brand Campaign",
+                price: 7000000,
+                priceFormatted: "Rp 7.000.000",
+                duration: "8 Jam Liputan",
+                popular: true,
+                features: [
+                    "2 Photographers + 2 Videographers",
+                    "Drone Aerial Documentation",
+                    "250+ Edited Photos + Instant Press Release Photos",
+                    "1 Aftermovie Cinematic + 1 Full Documentation",
+                    "Prioritas Editing (Selesai dalam 5 Hari Kerja)"
+                ]
+            },
+
+            // ADD-ONS
+            {
+                id: "addon-sde",
+                category: "addons",
+                name: "Same Day Edit (SDE)",
+                subtitle: "Pemutaran Video Akad/Pemberkatan saat Resepsi",
+                price: 2000000,
+                priceFormatted: "Rp 2.000.000",
+                duration: "On-Site Editing",
+                popular: true,
+                features: [
+                    "1 Dedicated On-Site Video Editor",
+                    "Video berdurasi 3–4 Menit siap tayang di hari H",
+                    "Termasuk penyesuaian format layar LED/Projector",
+                    "Langsung siap dibagikan ke media sosial"
+                ]
+            },
+            {
+                id: "addon-drone",
+                category: "addons",
+                name: "Aerial Drone Pilot",
+                subtitle: "Pengambilan Gambar Udara Resolusi 4K",
+                price: 1500000,
+                priceFormatted: "Rp 1.500.000",
+                duration: "Sesuai Durasi Paket",
+                popular: false,
+                features: [
+                    "1 Certified Drone Pilot + DJI Mavic 3 Pro",
+                    "Video 4K 60fps & Foto Udara High-Res",
+                    "Ideal untuk Outdoor Venue & Konvoi",
+                    "*Menyesuaikan regulasi zona terbang (No-Fly Zone)"
+                ]
+            },
+            {
+                id: "addon-extra-crew",
+                category: "addons",
+                name: "Extra Crew & Overtime",
+                subtitle: "Penambahan Personel atau Jam Liputan",
+                price: 1200000,
+                priceFormatted: "Rp 1.200.000",
+                duration: "Per Sesi / Tambahan",
+                popular: false,
+                features: [
+                    "Opsi 1: Tambahan 1 Photographer / Videographer",
+                    "Opsi 2: Penambahan 2 Jam Overtime Liputan",
+                    "Meningkatkan cakupan sudut pandang (Angle)",
+                    "Direkomendasikan untuk tamu > 400 undangan"
+                ]
+            }
+        ];
+
+        // Data Add-Ons khusus untuk Kalkulator Estimasi
+        const calculatorAddons = [
+            { id: "c-sde", name: "Same Day Edit (SDE)", price: 2000000 },
+            { id: "c-drone", name: "Aerial Drone 4K", price: 1500000 },
+            { id: "c-album", name: "Extra Magazine Album", price: 1250000 },
+            { id: "c-crew", name: "Extra Photographer", price: 1500000 },
+            { id: "c-reels", name: "3x Extra Reels/TikTok", price: 850000 },
+            { id: "c-overtime", name: "Overtime (+2 Jam)", price: 1000000 }
+        ];
+
+        // Format Rupiah Helper
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        }
+
+        // Render Cards berdasarkan Kategori
+        function renderPackages(category = 'wedding') {
+            const grid = document.getElementById('packages-grid');
+            const filtered = packagesData.filter(pkg => pkg.category === category);
+
+            grid.innerHTML = filtered.map((pkg, index) => `
+                <div class="package-card bg-obsidian border ${pkg.popular ? 'border-gold/60 shadow-xl shadow-maroon/20' : 'border-white/10'} rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden" style="animation: fadeInUp 0.5s ease forwards ${index * 0.1}s; opacity: 0;">
+                    
+                    ${pkg.popular ? `
+                        <div class="absolute top-0 right-0 bg-gradient-to-r from-maroon to-maroon-crimson text-gold text-[10px] font-semibold uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl border-b border-l border-gold/30">
+                            Most Popular
+                        </div>
+                    ` : ''}
+
+                    <div>
+                        <div class="flex items-center space-x-2 text-xs text-gold/80 mb-2">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                            <span>${pkg.duration}</span>
+                        </div>
+                        
+                        <h3 class="font-serif text-2xl sm:text-3xl text-white font-semibold">${pkg.name}</h3>
+                        <p class="text-xs text-gray-400 mt-1 mb-5">${pkg.subtitle}</p>
+
+                        <div class="pb-6 mb-6 border-b border-white/10">
+                            <span class="font-serif text-3xl sm:text-4xl font-bold text-gold">${pkg.priceFormatted}</span>
+                        </div>
+
+                        <ul class="space-y-3 mb-8">
+                            ${pkg.features.map(feat => `
+                                <li class="flex items-start space-x-3 text-sm text-gray-300">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-maroon-light shrink-0 mt-0.5"></i>
+                                    <span class="leading-snug">${feat}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <button onclick="openBookingModal('${pkg.name} (${pkg.priceFormatted})')" class="w-full py-3.5 px-5 rounded-xl font-medium text-sm transition-all flex items-center justify-center space-x-2 ${pkg.popular ? 'btn-shimmer text-white border border-gold/40 hover:border-gold' : 'bg-charcoal hover:bg-maroon text-white border border-white/15 hover:border-gold/50'}">
+                        <span>Pilih Paket Ini</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-gold"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // Re-initialize Lucide icons for newly injected HTML
+            lucide.createIcons();
+        }
+
+        // Keyframe injection for smooth card transitions
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(16px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // Setup Category Filter Buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all buttons
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-maroon', 'text-white', 'border-gold/50', 'shadow-lg', 'shadow-maroon/30');
+                    b.classList.add('bg-obsidian', 'text-gray-400', 'border-white/10');
+                });
+
+                // Activate clicked button
+                btn.classList.remove('bg-obsidian', 'text-gray-400', 'border-white/10');
+                btn.classList.add('bg-maroon', 'text-white', 'border-gold/50', 'shadow-lg', 'shadow-maroon/30');
+
+                renderPackages(btn.getAttribute('data-category'));
+            });
+        });
+
+        // ==================== CALCULATOR INITIALIZATION ====================
+        function initCalculator() {
+            const selectEl = document.getElementById('calc-base-package');
+            const addonsContainer = document.getElementById('calc-addons-list');
+
+            // Populate Base Packages (exclude standalone add-ons category)
+            const mainPackages = packagesData.filter(p => p.category !== 'addons');
+            selectEl.innerHTML = mainPackages.map(pkg => `
+                <option value="${pkg.id}" data-price="${pkg.price}" data-name="${pkg.name}">
+                    [${pkg.category.toUpperCase()}] ${pkg.name} — ${pkg.priceFormatted}
+                </option>
+            `).join('');
+
+            // Populate Addons Checkboxes
+            addonsContainer.innerHTML = calculatorAddons.map(addon => `
+                <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-white/10 hover:border-maroon/60 cursor-pointer transition-colors select-none">
+                    <div class="flex items-center space-x-2.5">
+                        <input type="checkbox" value="${addon.id}" data-price="${addon.price}" data-name="${addon.name}" class="calc-addon-checkbox accent-maroon w-4 h-4 rounded">
+                        <span class="text-xs text-gray-200">${addon.name}</span>
+                    </div>
+                    <span class="text-[11px] text-gold font-medium">+${(addon.price / 1000)}k</span>
+                </label>
+            `).join('');
+
+            // Event Listeners
+            selectEl.addEventListener('change', updateCalculator);
+            document.querySelectorAll('.calc-addon-checkbox').forEach(cb => {
+                cb.addEventListener('change', updateCalculator);
+            });
+
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const selectEl = document.getElementById('calc-base-package');
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            const basePrice = parseInt(selectedOption.getAttribute('data-price'));
+            const baseName = selectedOption.getAttribute('data-name');
+
+            let total = basePrice;
+            let summaryHTML = `
+                <div class="flex justify-between text-gray-200 font-medium">
+                    <span>• Paket: ${baseName}</span>
+                    <span>${formatRupiah(basePrice)}</span>
+                </div>
+            `;
+
+            document.querySelectorAll('.calc-addon-checkbox:checked').forEach(cb => {
+                const addonPrice = parseInt(cb.getAttribute('data-price'));
+                const addonName = cb.getAttribute('data-name');
+                total += addonPrice;
+                summaryHTML += `
+                    <div class="flex justify-between text-xs text-gray-400">
+                        <span>+ ${addonName}</span>
+                        <span>${formatRupiah(addonPrice)}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('calc-summary-items').innerHTML = summaryHTML;
+            document.getElementById('calc-total-price').innerText = formatRupiah(total);
+        }
+
+        function sendCustomEstimateToWA() {
+            const selectEl = document.getElementById('calc-base-package');
+            const selectedOption = selectEl.options[selectEl.selectedIndex];
+            const baseName = selectedOption.getAttribute('data-name');
+            const eventDate = document.getElementById('calc-event-date').value || "Belum ditentukan";
+            const totalText = document.getElementById('calc-total-price').innerText;
+
+            const selectedAddons = [];
+            document.querySelectorAll('.calc-addon-checkbox:checked').forEach(cb => {
+                selectedAddons.push(cb.getAttribute('data-name'));
+            });
+
+            const addonsText = selectedAddons.length > 0 ? selectedAddons.join(", ") : "Tidak ada tambahan";
+
+            const message = `Halo Noir & Crimson Visuals! Saya tertarik melakukan estimasi paket berikut:\n\n` +
+                            `• *Paket Utama:* ${baseName}\n` +
+                            `• *Add-Ons:* ${addonsText}\n` +
+                            `• *Rencana Tanggal:* ${eventDate}\n` +
+                            `• *Total Estimasi:* ${totalText}\n\n` +
+                            `Mohon info ketersediaan jadwal untuk tanggal tersebut. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // ==================== MODAL BOOKING LOGIC ====================
+        function openBookingModal(packageName) {
+            const modal = document.getElementById('booking-modal');
+            document.getElementById('modal-package-name').value = packageName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitWhatsAppBooking(e) {
+            e.preventDefault();
+            const pkg = document.getElementById('modal-package-name').value;
+            const clientName = document.getElementById('modal-client-name').value;
+            const eventDate = document.getElementById('modal-event-date').value;
+            const location = document.getElementById('modal-location').value || "-";
+
+            const message = `Halo Admin Noir & Crimson Visuals,\n\n` +
+                            `Perkenalkan saya *${clientName}*, ingin menanyakan ketersediaan jadwal & reservasi:\n\n` +
+                            `• *Paket:* ${pkg}\n` +
+                            `• *Tanggal Acara:* ${eventDate}\n` +
+                            `• *Lokasi / Kota:* ${location}\n\n` +
+                            `Mohon informasi lebih lanjut. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+            closeBookingModal();
+        }
+
+        // Close modal when clicking outside card
+        document.getElementById('booking-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeBookingModal();
+        });
+
+        // ==================== FAQ ACCORDION ====================
+        document.querySelectorAll('.faq-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.parentElement;
+                const isOpen = item.classList.contains('open');
+                
+                // Close others for clean look
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // ==================== SCROLL REVEAL & NAVBAR EFFECT ====================
+        function handleScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+
+            // Navbar shadow on scroll
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 30) {
+                navbar.classList.add('bg-obsidian/95', 'shadow-xl', 'shadow-black/50');
+            } else {
+                navbar.classList.remove('bg-obsidian/95', 'shadow-xl', 'shadow-black/50');
+            }
+        }
+
+        window.addEventListener('scroll', handleScrollAnimations);
+
+        // Initialize Everything on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderPackages('wedding');
+            initCalculator();
+            handleScrollAnimations();
+        });
+    </script>
+</body>
+</html>
